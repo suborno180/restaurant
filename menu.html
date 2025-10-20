@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Epicure Fine Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'off-black': '#1a1a1a',
+                        'olive': '#8a9a5b',
+                        'gold': '#d4af37',
+                        'cream': '#f8f5f0',
+                        'light-olive': '#a8b989'
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.5s ease-in-out',
+                        'slideUp': 'slideUp 0.5s ease-out',
+                        'slideInRight': 'slideInRight 0.5s ease-out',
+                        'slideInLeft': 'slideInLeft 0.5s ease-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        .menu-item:hover .menu-image {
+            transform: scale(1.05);
+        }
+        .category-filter.active {
+            background-color: #8a9a5b;
+            color: white;
+        }
+        .menu-category {
+            scroll-margin-top: 120px;
+        }
+        .price-tag {
+            transition: all 0.3s ease;
+        }
+        .menu-item:hover .price-tag {
+            background-color: #d4af37;
+            color: white;
+        }
+        .filter-section {
+            transition: all 0.3s ease;
+        }
+        .no-results {
+            display: none;
+        }
+        .dish-card.hidden {
+            display: none;
+        }
+        .dish-card {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        .sticky-nav {
+            position: sticky;
+            top: 80px;
+            z-index: 40;
+        }
+        @media (max-width: 768px) {
+            .sticky-nav {
+                top: 70px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-off-black">
+    <!-- Header / Navbar -->
+    <header class="fixed w-full z-50 bg-white/95 backdrop-blur-sm transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-heading font-bold text-off-black">EPICURE</a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="index.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Home</a>
+                <a href="about.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">About</a>
+                <a href="menu.html" class="text-olive font-medium border-b-2 border-olive">Menu</a>
+                <a href="reservations.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Reservations</a>
+                <a href="contact.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-off-black">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-sm absolute w-full top-full left-0 hidden transition-all duration-300 shadow-lg">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-3">
+                <a href="index.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Home</a>
+                <a href="about.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">About</a>
+                <a href="menu.html" class="text-olive font-medium py-2 border-l-4 border-olive pl-2">Menu</a>
+                <a href="reservations.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Reservations</a>
+                <a href="contact.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="pt-28 pb-16 md:pt-32 md:pb-20 bg-off-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60 z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center"></div>
+        
+        <div class="container mx-auto px-4 relative z-20">
+            <div class="max-w-3xl animate-fadeIn">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-heading font-bold mb-4 md:mb-6">Our Menu</h1>
+                <p class="text-lg md:text-xl text-gray-300">A culinary journey through seasonal ingredients, traditional techniques, and innovative flavor combinations.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Filter Section -->
+    <section class="sticky-nav bg-white/95 backdrop-blur-sm py-4 border-b border-gray-200 shadow-sm filter-section top-[55px]">
+        <div class="container mx-auto px-4">
+            <!-- Search Bar -->
+            <div class="mb-6">
+                <div class="relative max-w-2xl mx-auto">
+                    <input type="text" id="search-input" placeholder="Search dishes, ingredients..." class="w-full py-3 px-4 pl-12 bg-gray-50 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-olive focus:border-transparent transition-all duration-300">
+                    <div class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <button id="clear-search" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-olive transition-colors hidden">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Category Filters -->
+                <div class="flex flex-wrap justify-center gap-2 md:gap-3">
+                    <button class="category-filter active px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="all">
+                        All Menu
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="starters">
+                        Starters
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="mains">
+                        Main Courses
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="seafood">
+                        Seafood
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="desserts">
+                        Desserts
+                    </button>
+                    <button class="category-filter px-4 py-2 rounded-full border border-olive text-olive hover:bg-olive hover:text-white transition-all duration-300 text-sm md:text-base" data-category="drinks">
+                        Drinks
+                    </button>
+                </div>
+
+                <!-- Dietary Filters -->
+                <div class="flex flex-wrap justify-center gap-2">
+                    <button class="dietary-filter px-3 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition-all duration-300 text-sm" data-dietary="all">
+                        All
+                    </button>
+                    <button class="dietary-filter px-3 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition-all duration-300 text-sm" data-dietary="vegetarian">
+                        <i class="fas fa-leaf text-green-500 mr-1"></i> Vegetarian
+                    </button>
+                    <button class="dietary-filter px-3 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition-all duration-300 text-sm" data-dietary="gluten-free">
+                        <i class="fas fa-seedling text-amber-600 mr-1"></i> Gluten-Free
+                    </button>
+                    <button class="dietary-filter px-3 py-2 rounded-full border border-gray-300 text-gray-600 hover:bg-gray-100 transition-all duration-300 text-sm" data-dietary="chef-special">
+                        <i class="fas fa-star text-gold mr-1"></i> Chef's Picks
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Filters Display -->
+            <div id="active-filters" class="mt-4 flex flex-wrap gap-2 hidden">
+                <span class="text-sm text-gray-600 mr-2">Active filters:</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <main class="py-8 md:py-12">
+        <div class="container mx-auto px-4">
+            <!-- Results Count -->
+            <div id="results-count" class="mb-6 text-gray-600 text-sm md:text-base">
+                Showing <span id="results-number" class="font-semibold">all</span> menu items
+            </div>
+
+            <!-- No Results Message -->
+            <div id="no-results" class="no-results text-center py-12">
+                <div class="max-w-md mx-auto">
+                    <i class="fas fa-search text-4xl text-gray-300 mb-4"></i>
+                    <h3 class="text-xl font-heading font-semibold text-gray-700 mb-2">No dishes found</h3>
+                    <p class="text-gray-500">Try adjusting your search or filters to find what you're looking for.</p>
+                    <button id="reset-filters" class="mt-4 bg-olive text-white px-4 py-2 rounded-lg hover:bg-light-olive transition-colors">
+                        Reset All Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Starters Section -->
+            <section id="starters" class="menu-category mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-3 text-off-black">Starters</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Begin your culinary journey with our carefully crafted appetizers.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Starter items will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Main Courses Section -->
+            <section id="mains" class="menu-category mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-3 text-off-black">Main Courses</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Our signature dishes crafted with the finest ingredients.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Main course items will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Seafood Section -->
+            <section id="seafood" class="menu-category mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-3 text-off-black">Seafood Specialties</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Fresh catches from sustainable sources.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Seafood items will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Desserts Section -->
+            <section id="desserts" class="menu-category mb-12 md:mb-16">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-3 text-off-black">Desserts</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Sweet conclusions to your dining experience.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Dessert items will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Wine & Drinks Section -->
+            <section id="drinks" class="menu-category">
+                <div class="text-center mb-8 md:mb-12">
+                    <h2 class="text-3xl md:text-4xl font-heading font-bold mb-3 text-off-black">Wine & Drinks</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Curated selections to complement your meal.</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <!-- Drink items will be inserted here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="py-16 md:py-20 bg-olive text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">Experience Our Menu</h2>
+            <p class="text-lg md:text-xl mb-10 max-w-2xl mx-auto">Join us for an unforgettable dining experience that celebrates the art of cuisine.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="reservations.html" class="bg-white text-olive hover:bg-gray-100 font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                    Reserve a Table
+                </a>
+                <a href="contact.html" class="border border-white text-white hover:bg-white hover:text-olive font-medium py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-off-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">EPICURE</h3>
+                    <p class="text-gray-400 mb-4">A culinary destination where exceptional ingredients meet masterful technique.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-olive"></i>
+                            123 Gourmet Avenue, Culinary District
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-olive"></i>
+                            (555) 123-4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-olive"></i>
+                            info@epicure.com
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Opening Hours</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Monday - Thursday: 5:00 PM - 10:00 PM</p>
+                        <p>Friday - Saturday: 5:00 PM - 11:00 PM</p>
+                        <p>Sunday: 4:00 PM - 9:00 PM</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Dietary Information</h4>
+                    <p class="text-gray-400 mb-4">We accommodate various dietary needs. Please inform us of any allergies or restrictions when reserving.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded">Vegetarian</span>
+                        <span class="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded">Gluten-Free</span>
+                        <span class="bg-gray-700 text-gray-300 text-xs px-2 py-1 rounded">Vegan Options</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-6 text-center text-gray-500">
+                <p>&copy; 2023 Epicure Restaurant. All rights reserved. Menu items subject to change based on seasonal availability.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu Data - In a real application, this would come from a database
+        const menuData = {
+            starters: [
+                {
+                    id: 1,
+                    name: "Burrata with Heirloom Tomatoes",
+                    description: "Creamy burrata cheese served with seasonal heirloom tomatoes, basil oil, and balsamic reduction.",
+                    price: 18,
+                    image: "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    tags: ["vegetarian", "chef-special"],
+                    ingredients: ["burrata", "tomatoes", "basil", "balsamic"]
+                },
+                {
+                    id: 2,
+                    name: "Foie Gras Terrine",
+                    description: "Rich duck liver terrine with fig compote, toasted brioche, and microgreens.",
+                    price: 26,
+                    image: "https://images.unsplash.com/photo-1626645735466-7eef15e9be12?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    tags: [],
+                    ingredients: ["foie gras", "fig", "brioche"]
+                },
+                {
+                    id: 3,
+                    name: "Scallop Crudo",
+                    description: "Fresh day-boat scallops with yuzu kosho, avocado mousse, and crispy shallots.",
+                    price: 22,
+                    image: "https://images.unsplash.com/photo-1626700051175-6818013e0571?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80",
+                    tags: ["seafood", "chef-special"],
+                    ingredients: ["scallops", "yuzu", "avocado", "shallots"]
+                },
+                {
+                    id: 4,
+                    name: "Beef Tartare",
+                    description: "Hand-cut prime beef with capers, cornichons, quail egg, and dijon emulsion.",
+                    price: 20,
+                    image: "https://images.unsplash.com/photo-1606755962773-d324e3833245?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1064&q=80",
+                    tags: [],
+                    ingredients: ["beef", "capers", "cornichons", "quail egg", "dijon"]
+                }
+            ],
+            mains: [
+                {
+                    id: 5,
+                    name: "Beef Wellington",
+                    description: "Prime beef tenderloin wrapped in mushroom duxelles and puff pastry, served with red wine jus.",
+                    price: 48,
+                    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+                    tags: ["chef-special"],
+                    ingredients: ["beef", "mushrooms", "puff pastry", "red wine"]
+                },
+                {
+                    id: 6,
+                    name: "Black Truffle Pasta",
+                    description: "Handmade fettuccine with fresh black truffle, parmesan cream, and herbs.",
+                    price: 32,
+                    image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+                    tags: ["vegetarian", "chef-special"],
+                    ingredients: ["pasta", "truffle", "parmesan", "herbs"]
+                },
+                {
+                    id: 7,
+                    name: "Duck Confit",
+                    description: "Slow-cooked duck leg with cherry gastrique, roasted potatoes, and seasonal vegetables.",
+                    price: 36,
+                    image: "https://images.unsplash.com/photo-1594041680534-e8c8cdebd659?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80",
+                    tags: [],
+                    ingredients: ["duck", "cherry", "potatoes", "vegetables"]
+                },
+                {
+                    id: 8,
+                    name: "Wild Mushroom Risotto",
+                    description: "Arborio rice with seasonal wild mushrooms, white wine, and truffle oil.",
+                    price: 28,
+                    image: "https://images.unsplash.com/photo-1598214886806-c87b84b7078b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1025&q=80",
+                    tags: ["vegetarian", "gluten-free"],
+                    ingredients: ["arborio rice", "mushrooms", "white wine", "truffle oil"]
+                }
+            ],
+            seafood: [
+                {
+                    id: 9,
+                    name: "Oceanic Seafood Platter",
+                    description: "Fresh lobster, scallops, and shrimp with citrus herb butter and seasonal accompaniments.",
+                    price: 62,
+                    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1080&q=80",
+                    tags: ["seafood", "chef-special"],
+                    ingredients: ["lobster", "scallops", "shrimp", "herb butter"]
+                },
+                {
+                    id: 10,
+                    name: "Grilled Branzino",
+                    description: "Whole Mediterranean sea bass with lemon-herb marinade, roasted fennel, and olive tapenade.",
+                    price: 38,
+                    image: "https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80",
+                    tags: ["seafood", "gluten-free"],
+                    ingredients: ["branzino", "lemon", "herbs", "fennel", "olives"]
+                }
+            ],
+            desserts: [
+                {
+                    id: 11,
+                    name: "Chocolate Soufflé",
+                    description: "Warm dark chocolate soufflé with vanilla bean ice cream and cocoa nibs.",
+                    price: 16,
+                    image: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80",
+                    tags: ["vegetarian"],
+                    ingredients: ["chocolate", "vanilla ice cream", "cocoa nibs"]
+                },
+                {
+                    id: 12,
+                    name: "Lemon Tart",
+                    description: "Zesty lemon curd in a shortcrust pastry with meringue and berry compote.",
+                    price: 14,
+                    image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80",
+                    tags: ["vegetarian"],
+                    ingredients: ["lemon", "pastry", "meringue", "berries"]
+                }
+            ],
+            drinks: [
+                {
+                    id: 13,
+                    name: "Château Margaux, 2015",
+                    description: "Bordeaux, France | First Growth. Elegant and complex with notes of blackcurrant, violet, and spice.",
+                    price: 280,
+                    image: "",
+                    tags: [],
+                    ingredients: []
+                },
+                {
+                    id: 14,
+                    name: "Dom Pérignon, 2010",
+                    description: "Champagne, France | Vintage. Fine bubbles with aromas of white flowers, citrus, and brioche.",
+                    price: 320,
+                    image: "",
+                    tags: [],
+                    ingredients: []
+                },
+                {
+                    id: 15,
+                    name: "Epicure Martini",
+                    description: "Gin, dry vermouth, orange bitters, garnished with a twist of lemon.",
+                    price: 18,
+                    image: "",
+                    tags: ["chef-special"],
+                    ingredients: ["gin", "vermouth", "bitters", "lemon"]
+                },
+                {
+                    id: 16,
+                    name: "Black Truffle Negroni",
+                    description: "Gin, Campari, sweet vermouth, infused with black truffle.",
+                    price: 22,
+                    image: "",
+                    tags: ["chef-special"],
+                    ingredients: ["gin", "campari", "vermouth", "truffle"]
+                }
+            ]
+        };
+
+        // DOM Elements
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const categoryFilters = document.querySelectorAll('.category-filter');
+        const dietaryFilters = document.querySelectorAll('.dietary-filter');
+        const searchInput = document.getElementById('search-input');
+        const clearSearch = document.getElementById('clear-search');
+        const activeFiltersContainer = document.getElementById('active-filters');
+        const resultsCount = document.getElementById('results-count');
+        const resultsNumber = document.getElementById('results-number');
+        const noResults = document.getElementById('no-results');
+        const resetFiltersBtn = document.getElementById('reset-filters');
+
+        // State
+        let currentCategory = 'all';
+        let currentDietary = 'all';
+        let currentSearch = '';
+
+        // Initialize the menu
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMenuItems();
+            setupEventListeners();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Close mobile menu when clicking on a link
+            const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Category filters
+            categoryFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    const category = filter.getAttribute('data-category');
+                    setCategoryFilter(category);
+                });
+            });
+
+            // Dietary filters
+            dietaryFilters.forEach(filter => {
+                filter.addEventListener('click', () => {
+                    const dietary = filter.getAttribute('data-dietary');
+                    setDietaryFilter(dietary);
+                });
+            });
+
+            // Search input
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase().trim();
+                if (currentSearch) {
+                    clearSearch.classList.remove('hidden');
+                } else {
+                    clearSearch.classList.add('hidden');
+                }
+                filterMenuItems();
+            });
+
+            // Clear search
+            clearSearch.addEventListener('click', () => {
+                searchInput.value = '';
+                currentSearch = '';
+                clearSearch.classList.add('hidden');
+                filterMenuItems();
+            });
+
+            // Reset all filters
+            resetFiltersBtn.addEventListener('click', resetAllFilters);
+        }
+
+        // Set category filter
+        function setCategoryFilter(category) {
+            currentCategory = category;
+            
+            // Update UI
+            categoryFilters.forEach(filter => {
+                if (filter.getAttribute('data-category') === category) {
+                    filter.classList.add('active');
+                } else {
+                    filter.classList.remove('active');
+                }
+            });
+
+            filterMenuItems();
+            
+            // Scroll to category if not "all"
+            if (category !== 'all') {
+                const categorySection = document.getElementById(category);
+                if (categorySection) {
+                    categorySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Set dietary filter
+        function setDietaryFilter(dietary) {
+            currentDietary = dietary;
+            
+            // Update UI
+            dietaryFilters.forEach(filter => {
+                if (filter.getAttribute('data-dietary') === dietary) {
+                    filter.classList.add('bg-olive', 'text-white');
+                    filter.classList.remove('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+                } else {
+                    filter.classList.remove('bg-olive', 'text-white');
+                    filter.classList.add('border-gray-300', 'text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+
+            filterMenuItems();
+        }
+
+        // Filter menu items based on current filters
+        function filterMenuItems() {
+            let visibleCount = 0;
+            const allDishCards = document.querySelectorAll('.dish-card');
+            
+            allDishCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const tags = card.getAttribute('data-tags').split(' ');
+                const name = card.getAttribute('data-name').toLowerCase();
+                const description = card.getAttribute('data-description').toLowerCase();
+                const ingredients = card.getAttribute('data-ingredients').toLowerCase();
+                
+                // Check if item matches current filters
+                const matchesCategory = currentCategory === 'all' || category === currentCategory;
+                const matchesDietary = currentDietary === 'all' || tags.includes(currentDietary);
+                const matchesSearch = !currentSearch || 
+                    name.includes(currentSearch) || 
+                    description.includes(currentSearch) ||
+                    ingredients.includes(currentSearch);
+                
+                if (matchesCategory && matchesDietary && matchesSearch) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            
+            // Update results count
+            updateResultsCount(visibleCount);
+            
+            // Show/hide no results message
+            if (visibleCount === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+            }
+            
+            // Update active filters display
+            updateActiveFiltersDisplay();
+        }
+
+        // Update results count display
+        function updateResultsCount(count) {
+            const totalItems = document.querySelectorAll('.dish-card').length;
+            
+            if (currentCategory === 'all' && currentDietary === 'all' && !currentSearch) {
+                resultsNumber.textContent = 'all';
+            } else {
+                resultsNumber.textContent = `${count} of ${totalItems}`;
+            }
+        }
+
+        // Update active filters display
+        function updateActiveFiltersDisplay() {
+            activeFiltersContainer.innerHTML = '<span class="text-sm text-gray-600 mr-2">Active filters:</span>';
+            
+            const activeFilters = [];
+            
+            if (currentCategory !== 'all') {
+                activeFilters.push({
+                    type: 'category',
+                    value: currentCategory,
+                    label: getCategoryLabel(currentCategory)
+                });
+            }
+            
+            if (currentDietary !== 'all') {
+                activeFilters.push({
+                    type: 'dietary',
+                    value: currentDietary,
+                    label: getDietaryLabel(currentDietary)
+                });
+            }
+            
+            if (currentSearch) {
+                activeFilters.push({
+                    type: 'search',
+                    value: currentSearch,
+                    label: `"${currentSearch}"`
+                });
+            }
+            
+            if (activeFilters.length > 0) {
+                activeFiltersContainer.classList.remove('hidden');
+                
+                activeFilters.forEach(filter => {
+                    const filterElement = document.createElement('span');
+                    filterElement.className = 'inline-flex items-center bg-gray-100 text-gray-700 text-xs px-3 py-1 rounded-full mr-2 mb-2';
+                    filterElement.innerHTML = `
+                        ${filter.label}
+                        <button class="ml-1 text-gray-500 hover:text-gray-700" data-type="${filter.type}" data-value="${filter.value}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    activeFiltersContainer.appendChild(filterElement);
+                    
+                    // Add event listener to remove filter
+                    const removeButton = filterElement.querySelector('button');
+                    removeButton.addEventListener('click', () => {
+                        removeFilter(filter.type, filter.value);
+                    });
+                });
+            } else {
+                activeFiltersContainer.classList.add('hidden');
+            }
+        }
+
+        // Remove specific filter
+        function removeFilter(type, value) {
+            if (type === 'category') {
+                setCategoryFilter('all');
+            } else if (type === 'dietary') {
+                setDietaryFilter('all');
+            } else if (type === 'search') {
+                searchInput.value = '';
+                currentSearch = '';
+                clearSearch.classList.add('hidden');
+                filterMenuItems();
+            }
+        }
+
+        // Reset all filters
+        function resetAllFilters() {
+            setCategoryFilter('all');
+            setDietaryFilter('all');
+            searchInput.value = '';
+            currentSearch = '';
+            clearSearch.classList.add('hidden');
+            filterMenuItems();
+        }
+
+        // Get category label for display
+        function getCategoryLabel(category) {
+            const labels = {
+                'starters': 'Starters',
+                'mains': 'Main Courses',
+                'seafood': 'Seafood',
+                'desserts': 'Desserts',
+                'drinks': 'Drinks'
+            };
+            return labels[category] || category;
+        }
+
+        // Get dietary label for display
+        function getDietaryLabel(dietary) {
+            const labels = {
+                'vegetarian': 'Vegetarian',
+                'gluten-free': 'Gluten-Free',
+                'chef-special': "Chef's Picks"
+            };
+            return labels[dietary] || dietary;
+        }
+
+        // Render all menu items
+        function renderMenuItems() {
+            for (const category in menuData) {
+                const container = document.querySelector(`#${category} .grid`);
+                if (container) {
+                    menuData[category].forEach(item => {
+                        const dishCard = createDishCard(item, category);
+                        container.appendChild(dishCard);
+                    });
+                }
+            }
+            
+            // Initial filter to show all items
+            filterMenuItems();
+        }
+
+        // Create a dish card element
+        function createDishCard(item, category) {
+            const card = document.createElement('div');
+            card.className = 'dish-card bg-white rounded-lg overflow-hidden shadow-md menu-item';
+            card.setAttribute('data-category', category);
+            card.setAttribute('data-tags', item.tags.join(' '));
+            card.setAttribute('data-name', item.name.toLowerCase());
+            card.setAttribute('data-description', item.description.toLowerCase());
+            card.setAttribute('data-ingredients', item.ingredients.join(' ').toLowerCase());
+            
+            const tagsHTML = item.tags.map(tag => {
+                if (tag === 'vegetarian') {
+                    return '<span class="inline-flex items-center bg-green-100 text-green-800 text-xs px-2 py-1 rounded mr-2"><i class="fas fa-leaf mr-1"></i> Vegetarian</span>';
+                } else if (tag === 'gluten-free') {
+                    return '<span class="inline-flex items-center bg-amber-100 text-amber-800 text-xs px-2 py-1 rounded mr-2"><i class="fas fa-seedling mr-1"></i> Gluten-Free</span>';
+                } else if (tag === 'chef-special') {
+                    return '<span class="inline-flex items-center bg-gold/20 text-amber-800 text-xs px-2 py-1 rounded mr-2"><i class="fas fa-star mr-1"></i> Chef\'s Pick</span>';
+                } else if (tag === 'seafood') {
+                    return '<span class="inline-flex items-center bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-2"><i class="fas fa-fish mr-1"></i> Seafood</span>';
+                }
+                return '';
+            }).join('');
+            
+            const imageHTML = item.image ? 
+                `<div class="overflow-hidden">
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover transition-transform duration-500 menu-image">
+                </div>` : '';
+            
+            card.innerHTML = `
+                <div class="flex flex-col md:flex-row">
+                    ${imageHTML}
+                    <div class="${item.image ? 'md:w-3/5' : 'w-full'} p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="text-xl font-heading font-semibold text-off-black">${item.name}</h3>
+                                <span class="price-tag bg-cream text-olive font-medium text-lg py-1 px-3 rounded-full">$${item.price}</span>
+                            </div>
+                            <p class="text-gray-600 mb-4">${item.description}</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                ${tagsHTML}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>

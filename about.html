@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Epicure Fine Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'off-black': '#1a1a1a',
+                        'olive': '#8a9a5b',
+                        'gold': '#d4af37',
+                        'cream': '#f8f5f0'
+                    },
+                    fontFamily: {
+                        'heading': ['Playfair Display', 'serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'fadeIn': 'fadeIn 0.8s ease-in-out',
+                        'slideUp': 'slideUp 0.8s ease-out',
+                        'slideInRight': 'slideInRight 0.8s ease-out',
+                        'slideInLeft': 'slideInLeft 0.8s ease-out',
+                        'pulse-slow': 'pulse 3s infinite'
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(30px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' }
+                        },
+                        slideInRight: {
+                            '0%': { transform: 'translateX(30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        },
+                        slideInLeft: {
+                            '0%': { transform: 'translateX(-30px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .text-shadow {
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .team-member:hover .team-image {
+            transform: scale(1.05);
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: #8a9a5b;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #8a9a5b;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-cream text-off-black">
+    <!-- Header / Navbar -->
+    <header class="fixed w-full z-50 bg-white/90 backdrop-blur-sm transition-all duration-300">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-heading font-bold text-off-black">EPICURE</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="index.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Home</a>
+                <a href="about.html" class="text-olive font-medium">About</a>
+                <a href="menu.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Menu</a>
+                <a href="reservations.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Reservations</a>
+                <a href="contact.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-off-black">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden bg-white/95 backdrop-blur-sm absolute w-full top-full left-0 hidden transition-all duration-300">
+            <div class="container mx-auto px-6 py-4 flex flex-col space-y-4">
+                <a href="index.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Home</a>
+                <a href="about.html" class="text-olive font-medium py-2">About</a>
+                <a href="menu.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Menu</a>
+                <a href="reservations.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Reservations</a>
+                <a href="contact.html" class="text-off-black hover:text-olive transition-colors duration-300 font-medium py-2">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="pt-32 pb-20 bg-off-black text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-black/80 to-black/60 z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80')] bg-cover bg-center"></div>
+        
+        <div class="container mx-auto px-6 relative z-20">
+            <div class="max-w-3xl animate-fadeIn">
+                <h1 class="text-5xl md:text-6xl font-heading font-bold mb-6">Our Story</h1>
+                <p class="text-xl text-gray-300">A journey of culinary excellence, passion for ingredients, and dedication to creating unforgettable dining experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-10 lg:mb-0 lg:pr-10 animate-slideInLeft">
+                    <div class="relative overflow-hidden rounded-sm shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2090&q=80" alt="Restaurant interior" class="w-full h-auto transition-transform duration-500 hover:scale-105">
+                    </div>
+                </div>
+                <div class="lg:w-1/2 lg:pl-10 animate-slideInRight">
+                    <h2 class="text-4xl font-heading font-bold mb-6 text-off-black">Our Philosophy</h2>
+                    <p class="text-lg mb-6 text-gray-700">At Epicure, we believe that dining is not merely about sustenance, but an art form that engages all the senses. Our philosophy is built on three core principles:</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="bg-olive text-white p-3 rounded-full mr-4 mt-1">
+                                <i class="fas fa-leaf text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-heading font-semibold mb-2 text-off-black">Sustainable Sourcing</h3>
+                                <p class="text-gray-700">We partner with local farmers and ethical suppliers to ensure the highest quality ingredients while supporting our community and minimizing environmental impact.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-olive text-white p-3 rounded-full mr-4 mt-1">
+                                <i class="fas fa-hat-chef text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-heading font-semibold mb-2 text-off-black">Culinary Innovation</h3>
+                                <p class="text-gray-700">Our chefs blend traditional techniques with modern creativity, constantly evolving our menu to surprise and delight our guests with unexpected flavor combinations.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="bg-olive text-white p-3 rounded-full mr-4 mt-1">
+                                <i class="fas fa-heart text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-heading font-semibold mb-2 text-off-black">Exceptional Experience</h3>
+                                <p class="text-gray-700">From the moment you enter until your final bite, every detail is carefully curated to create a memorable journey of taste, texture, and atmosphere.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="py-20 bg-cream">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-4 text-off-black">Our Journey</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">From humble beginnings to culinary excellence, our story continues to unfold.</p>
+            </div>
+            
+            <div class="relative timeline-line max-w-4xl mx-auto">
+                <!-- Timeline Item 1 -->
+                <div class="mb-12 timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content bg-white p-6 rounded-sm shadow-md w-full md:w-5/12 animate-slideInLeft">
+                        <div class="text-olive font-semibold mb-2">2010</div>
+                        <h3 class="text-xl font-heading font-semibold mb-3 text-off-black">The Beginning</h3>
+                        <p class="text-gray-700">Epicure opens its doors in a small space with just 12 tables. Chef Marco Bellini's vision of combining Italian heritage with modern techniques quickly gains attention.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 2 -->
+                <div class="mb-12 timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content bg-white p-6 rounded-sm shadow-md w-full md:w-5/12 animate-slideInRight">
+                        <div class="text-olive font-semibold mb-2">2013</div>
+                        <h3 class="text-xl font-heading font-semibold mb-3 text-off-black">First Michelin Star</h3>
+                        <p class="text-gray-700">Epicure receives its first Michelin star, recognizing the exceptional quality and creativity of our cuisine. We expand to accommodate growing demand.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 3 -->
+                <div class="mb-12 timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content bg-white p-6 rounded-sm shadow-md w-full md:w-5/12 animate-slideInLeft">
+                        <div class="text-olive font-semibold mb-2">2016</div>
+                        <h3 class="text-xl font-heading font-semibold mb-3 text-off-black">Farm Partnership Program</h3>
+                        <p class="text-gray-700">We establish direct partnerships with local organic farms, ensuring the freshest ingredients while supporting sustainable agriculture in our region.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 4 -->
+                <div class="mb-12 timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content bg-white p-6 rounded-sm shadow-md w-full md:w-5/12 animate-slideInRight">
+                        <div class="text-olive font-semibold mb-2">2019</div>
+                        <h3 class="text-xl font-heading font-semibold mb-3 text-off-black">Second Michelin Star</h3>
+                        <p class="text-gray-700">Epicure earns its second Michelin star, cementing our place among the world's premier dining destinations. We launch our culinary scholarship program.</p>
+                    </div>
+                </div>
+                
+                <!-- Timeline Item 5 -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content bg-white p-6 rounded-sm shadow-md w-full md:w-5/12 animate-slideInLeft">
+                        <div class="text-olive font-semibold mb-2">2023</div>
+                        <h3 class="text-xl font-heading font-semibold mb-3 text-off-black">Present Day</h3>
+                        <p class="text-gray-700">Today, Epicure continues to innovate while staying true to our founding principles. We've welcomed over 50,000 guests and continue to push culinary boundaries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-4 text-off-black">Meet Our Team</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">The passionate individuals who bring the Epicure experience to life.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Team Member 1 -->
+                <div class="bg-cream rounded-sm overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl team-member">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Executive Chef Marco Bellini" class="w-full h-80 object-cover transition-transform duration-500 team-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-semibold text-off-black mb-1">Marco Bellini</h3>
+                        <p class="text-olive font-medium mb-4">Executive Chef & Founder</p>
+                        <p class="text-gray-600 mb-4">Trained in Milan and Paris, Chef Marco brings over 20 years of culinary expertise and a passion for blending tradition with innovation.</p>
+                        <div class="flex space-x-3 text-gray-500">
+                            <a href="#" class="hover:text-olive transition-colors"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="hover:text-olive transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="bg-cream rounded-sm overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl team-member">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Pastry Chef Elena Vasquez" class="w-full h-80 object-cover transition-transform duration-500 team-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-semibold text-off-black mb-1">Elena Vasquez</h3>
+                        <p class="text-olive font-medium mb-4">Pastry Chef</p>
+                        <p class="text-gray-600 mb-4">With a background in both French patisserie and molecular gastronomy, Elena creates desserts that are both visually stunning and delicious.</p>
+                        <div class="flex space-x-3 text-gray-500">
+                            <a href="#" class="hover:text-olive transition-colors"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="bg-cream rounded-sm overflow-hidden shadow-md transition-all duration-300 hover:shadow-xl team-member">
+                    <div class="overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1287&q=80" alt="Sommelier James Wilson" class="w-full h-80 object-cover transition-transform duration-500 team-image">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-heading font-semibold text-off-black mb-1">James Wilson</h3>
+                        <p class="text-olive font-medium mb-4">Head Sommelier</p>
+                        <p class="text-gray-600 mb-4">James curates our 500+ selection wine cellar and creates pairings that elevate each dish to new heights of flavor experience.</p>
+                        <div class="flex space-x-3 text-gray-500">
+                            <a href="#" class="hover:text-olive transition-colors"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="hover:text-olive transition-colors"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-off-black text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-heading font-bold mb-4">Our Values</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto">The principles that guide every decision we make at Epicure.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center p-6 animate-fadeIn" style="animation-delay: 0.1s">
+                    <div class="bg-olive text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-seedling text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-semibold mb-4">Sustainability</h3>
+                    <p class="text-gray-300">We're committed to environmentally responsible practices, from sourcing to waste reduction, ensuring our culinary excellence doesn't come at the planet's expense.</p>
+                </div>
+                
+                <div class="text-center p-6 animate-fadeIn" style="animation-delay: 0.3s">
+                    <div class="bg-olive text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-hands-helping text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-semibold mb-4">Community</h3>
+                    <p class="text-gray-300">We believe in giving back, supporting local producers, and creating opportunities for aspiring chefs through our scholarship and mentorship programs.</p>
+                </div>
+                
+                <div class="text-center p-6 animate-fadeIn" style="animation-delay: 0.5s">
+                    <div class="bg-olive text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-gem text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-heading font-semibold mb-4">Excellence</h3>
+                    <p class="text-gray-300">We pursue perfection in every detail, from ingredient selection to presentation, constantly evolving to exceed our guests' expectations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-olive text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-heading font-bold mb-6">Experience Epicure</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">Join us for an unforgettable dining experience that celebrates the art of cuisine.</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
+                <a href="reservations.html" class="bg-white text-olive hover:bg-gray-100 font-medium py-3 px-8 rounded-sm transition-all duration-300 transform hover:scale-105">
+                    Reserve a Table
+                </a>
+                <a href="menu.html" class="border border-white text-white hover:bg-white hover:text-olive font-medium py-3 px-8 rounded-sm transition-all duration-300 transform hover:scale-105">
+                    View Our Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-off-black text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-heading font-bold mb-4">EPICURE</h3>
+                    <p class="text-gray-400 mb-4">A culinary destination where exceptional ingredients meet masterful technique.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p class="flex items-center">
+                            <i class="fas fa-map-marker-alt mr-3 text-olive"></i>
+                            123 Gourmet Avenue, Culinary District
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-phone mr-3 text-olive"></i>
+                            (555) 123-4567
+                        </p>
+                        <p class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-olive"></i>
+                            info@epicure.com
+                        </p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Opening Hours</h4>
+                    <div class="space-y-2 text-gray-400">
+                        <p>Monday - Thursday: 5:00 PM - 10:00 PM</p>
+                        <p>Friday - Saturday: 5:00 PM - 11:00 PM</p>
+                        <p>Sunday: 4:00 PM - 9:00 PM</p>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-heading font-semibold mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to receive updates on special events and seasonal menus.</p>
+                    <form class="flex">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 w-full rounded-l-sm focus:outline-none focus:ring-2 focus:ring-olive">
+                        <button type="submit" class="bg-olive hover:bg-gold text-white px-4 rounded-r-sm transition-colors">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-6 text-center text-gray-500">
+                <p>&copy; 2023 Epicure Restaurant. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a link
+        const mobileMenuLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Scroll animations with Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for scroll animations
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
